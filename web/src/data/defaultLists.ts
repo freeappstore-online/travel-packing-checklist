@@ -1,7 +1,12 @@
+export type ItemState = "unchecked" | "checked" | "skipped";
+
 export interface CheckItem {
   id: string;
   label: string;
-  checked: boolean;
+  /** Three-state: unchecked → checked → skipped → unchecked */
+  state: ItemState;
+  /** Legacy field — migrated to `state` on load */
+  checked?: boolean;
   custom?: boolean;
 }
 
@@ -22,7 +27,7 @@ export interface TripList {
 }
 
 function makeItem(label: string): CheckItem {
-  return { id: crypto.randomUUID(), label, checked: false };
+  return { id: crypto.randomUUID(), label, state: "unchecked" };
 }
 
 function makeCategory(name: string, icon: string, labels: string[]): Category {
